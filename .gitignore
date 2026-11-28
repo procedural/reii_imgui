@@ -6,3 +6,4 @@ imgui.ini
 *.sln
 *.suo
 x64
+bypass_free.so

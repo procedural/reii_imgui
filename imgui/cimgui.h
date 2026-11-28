@@ -1,11 +1,12 @@
 
 #include <stdio.h>
 
-#if defined _WIN32 || defined __CYGWIN__
-#define API __declspec(dllexport)
-#define snprintf sprintf_s
+#if defined(__MINGW32__) || (defined(__linux__) && !defined(__ANDROID__))
+  #define API __attribute__ ((visibility ("default")))
+#elif defined(_WIN32) || defined(__CYGWIN__)
+  #define API __declspec(dllexport)
 #else
-#define API
+  #define API
 #endif
 
 #if defined __cplusplus

@@ -1,9 +1,11 @@
 #if 0
-rm -f a.out
-clang main.c reii.c -lm -lGL libglfw.so.3 libimgui.so
-patchelf --set-rpath . a.out
+gcc -shared -fPIC -o bypass_free.so bypass_free.c -ldl
+g++ $@ -shared -fPIC -fvisibility=hidden imgui/imgui_megafile.cpp -o libimgui.so
+gcc $@ main.c reii.c -lm -lGL libglfw.so.3 ./libimgui.so
 exit
 #endif
+
+// DRI_PRIME=0 XDG_SESSION_TYPE=x11 LD_PRELOAD=./bypass_free.so ./a.out
 // cl main.cpp reii.c
 
 #include "reii.h"
